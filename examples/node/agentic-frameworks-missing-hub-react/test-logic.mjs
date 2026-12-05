@@ -23,3 +23,8 @@ test("gated sample", () => {
   assert.equal(decide("stale").proceed, false);
   assert.equal(decide("stale").action, "refuse_stale_host_argv");
 });
+
+test("four peers", () => {
+  const d = decide(null);
+  assert.equal(d.peers.length, 4);
+});
